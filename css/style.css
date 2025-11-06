@@ -1,0 +1,460 @@
+/* Importação das fontes e Reset básico (assumindo que normalize.css está sendo usado) */
+
+/* Variáveis de Cores (Mantidas) */
+:root {
+    --cor-principal-escuro: #4C2611; 
+    --cor-destaque-forte: #752B0B; 
+    --cor-fundo-principal: #FCF2C5; 
+    --cor-destaque-medio: #FCC862; 
+    --cor-fundo-secundario: #E28E4B; 
+    
+    --fonte-titulo: 'Caesar Dressing', cursive;
+    --fonte-corpo: 'GFS Neohellenic', sans-serif;
+    --cor-texto-claro: var(--cor-fundo-principal); 
+}
+
+/* --------------------
+   Estilos Globais e Layout Base (Mantidos)
+   -------------------- */
+
+body {
+    font-family: var(--fonte-corpo);
+    line-height: 1.6;
+    color: var(--cor-destaque-forte); 
+    background-color: var(--cor-fundo-principal);
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+header, nav, section, footer {
+    width: 90%; 
+    max-width: 960px; 
+    margin-left: auto;
+    margin-right: auto;
+    padding: 20px 0; 
+}
+
+h1 {
+    font-family: var(--fonte-titulo);
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-family: var(--fonte-titulo);
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+h3 {
+    font-weight: 700;
+    font-size: 1.4em;
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: var(--cor-principal-escuro); 
+}
+
+p {
+    margin-bottom: 1em;
+    font-size: 1em;
+}
+
+a {
+    color: var(--cor-destaque-forte);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--cor-principal-escuro);
+}
+
+body > img[alt="Logotipo"] {
+    display: block;
+    width: 60px; 
+    height: auto;
+    position: absolute; 
+    top: 5px;
+    left: 5%; 
+    z-index: 10;
+    border: 3px solid var(--cor-destaque-medio);
+    background-color: var(--cor-fundo-principal);
+    border-radius: 5px;
+    box-sizing: content-box; 
+    padding: 10px;
+}
+
+/* --------------------
+   Navegação (Nav) (Mantida a correção)
+   -------------------- */
+
+nav {
+    background-color: var(--cor-principal-escuro);
+    color: var(--cor-texto-claro);
+    padding: 10px 2.5%; 
+    display: flex;
+    justify-content: flex-end; 
+    align-items: center;
+    max-width: none; 
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+    box-sizing: border-box; 
+}
+
+nav a {
+    color: var(--cor-fundo-principal);
+    font-weight: 700;
+}
+
+nav a:hover {
+    color: var(--cor-destaque-medio);
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap; 
+}
+
+nav ul li {
+    margin: 0 2px; 
+}
+
+nav > a:first-child {
+    display: none; 
+}
+
+nav ul li a {
+    padding: 10px 8px; 
+    font-size: 1.1em;
+    font-family: var(--fonte-titulo);
+    text-transform: uppercase;
+    white-space: nowrap; 
+}
+
+
+/* --------------------
+   Introdução (Header #topo) (Mantida)
+   -------------------- */
+
+#topo {
+    background-color: var(--cor-fundo-secundario);
+    color: var(--cor-principal-escuro); 
+    padding-top: 80px; 
+    padding-bottom: 40px;
+}
+
+#topo h1 {
+    text-align: left;
+    margin-top: 0;
+    font-size: 2em;
+}
+
+/* --------------------
+   Seção Matéria (REVISADA - Usando Float com Clear)
+   -------------------- */
+
+#matéria {
+    background-color: var(--cor-fundo-principal);
+    padding-top: 0; 
+    padding-bottom: 40px;
+    border-bottom: 2px solid var(--cor-principal-escuro); 
+    margin-top: 0;
+    /* Usa overflow: hidden para limpar os floats internos */
+    overflow: hidden; 
+}
+
+#matéria > h1 {
+    background-color: var(--cor-destaque-forte);
+    color: var(--cor-texto-claro);
+    padding: 10px 0;
+    width: 100vw; 
+    margin-bottom: 30px;
+    font-size: 1.8em;
+    margin-left: calc(-50vw + 50%); 
+    margin-right: calc(-50vw + 50%);
+    clear: both; /* Garante que o H1 não seja afetado por floats anteriores */
+}
+
+
+/* CONFIGURAÇÃO DE LARGURA E FLUTUAÇÃO PARA BLOCOS (48% de largura, 4% de espaço) */
+.materia-bloco {
+    width: 48%; /* Largura padrão para ambos os blocos */
+    box-sizing: border-box;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+
+/* Primeiros elementos (Título 1 e Parágrafo 1) - Bloco Esquerdo */
+#matéria h3:nth-of-type(1) {
+    /* Título 1 */
+    float: left;
+    width: 48%; 
+    margin-right: 4%; /* Margem de separação entre o bloco 1 e o bloco 2 */
+    
+    /* Estilos de cor/borda mantidos */
+    background-color: var(--cor-destaque-medio);
+    color: var(--cor-principal-escuro);
+    padding: 15px;
+    font-size: 1.2em;
+    text-align: center;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    margin-bottom: 0;
+}
+
+#matéria p:nth-of-type(1) {
+    /* Parágrafo 1 */
+    float: left;
+    width: 48%; 
+    margin-right: 4%;
+    
+    /* Estilos de cor/borda mantidos */
+    background-color: var(--cor-fundo-secundario);
+    color: var(--cor-principal-escuro);
+    padding: 15px;
+    margin-top: 0; 
+    margin-bottom: 30px; 
+    border-bottom-left-radius: 5px;
+    border-bottom-right-radius: 5px;
+}
+
+/* Segundos elementos (Título 2 e Parágrafo 2) - Bloco Direito */
+
+#matéria h3:nth-of-type(2) {
+    /* Título 2 */
+    float: right; /* Flutua à direita */
+    width: 48%; 
+    /* Remove a margem, pois o float right já separa do bloco esquerdo */
+    
+    /* Garante que o segundo h3 comece abaixo do p do primeiro bloco, se for o caso */
+    clear: none; /* Não precisamos de clear aqui, o float right já o afasta */
+
+    /* Estilos de cor/borda mantidos */
+    background-color: var(--cor-destaque-medio);
+    color: var(--cor-principal-escuro);
+    padding: 15px;
+    font-size: 1.2em;
+    text-align: center;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    margin-bottom: 0;
+}
+
+#matéria p:nth-of-type(2) {
+    /* Parágrafo 2 */
+    float: right; /* Flutua à direita */
+    width: 48%; 
+    
+    /* Estilos de cor/borda mantidos */
+    background-color: var(--cor-fundo-secundario);
+    color: var(--cor-principal-escuro);
+    padding: 15px;
+    margin-top: 0; 
+    margin-bottom: 30px; 
+    border-bottom-left-radius: 5px;
+    border-bottom-right-radius: 5px;
+}
+
+/* Limpa o float após o conteúdo das caixas de matéria */
+#matéria a[href="matéria"] {
+    clear: both; /* Limpa os floats para que o link fique abaixo */
+    display: block;
+    text-align: center;
+    margin-top: 30px;
+    font-weight: bold;
+    color: var(--cor-principal-escuro);
+}
+
+/* --------------------
+   Seção Curiosidades (Mantida)
+   -------------------- */
+
+#curiosidades {
+    background-color: var(--cor-fundo-secundario);
+    color: var(--cor-principal-escuro); 
+    padding-top: 0;
+    padding-bottom: 40px;
+}
+
+#curiosidades > h1 {
+    background-color: var(--cor-destaque-medio);
+    color: var(--cor-principal-escuro);
+    padding: 10px 0;
+    width: 100vw;
+    margin-bottom: 30px;
+    font-size: 1.8em;
+    margin-left: calc(-50vw + 50%); 
+    margin-right: calc(-50vw + 50%);
+}
+
+#curiosidades h3 {
+    font-family: var(--fonte-titulo);
+    color: var(--cor-principal-escuro);
+    font-size: 1.6em;
+    margin-top: 20px;
+    border-bottom: 2px dashed var(--cor-principal-escuro);
+    padding-bottom: 5px;
+}
+
+#curiosidades p:nth-of-type(1) {
+    font-style: italic;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+#curiosidades a[href="curiosidades"] {
+    display: block;
+    text-align: center;
+    margin-top: 30px;
+    font-weight: bold;
+    color: var(--cor-principal-escuro);
+}
+
+/* --------------------
+   Seção Galeria (Mantida)
+   -------------------- */
+
+#galeria {
+    background-color: var(--cor-fundo-principal);
+    padding-top: 0;
+    padding-bottom: 40px;
+    border-bottom: 2px solid var(--cor-principal-escuro);
+}
+
+#galeria > h2 {
+    background-color: var(--cor-principal-escuro);
+    color: var(--cor-texto-claro);
+    padding: 10px 0;
+    width: 100vw;
+    margin-bottom: 30px;
+    font-size: 1.8em;
+    margin-left: calc(-50vw + 50%);
+    margin-right: calc(-50vw + 50%);
+}
+
+#galeria img {
+    width: calc(33.333% - 20px); 
+    height: 200px; 
+    object-fit: cover; 
+    margin: 10px 5px; 
+    border-radius: 50%; 
+    border: 5px solid var(--cor-destaque-medio);
+    box-sizing: border-box;
+    display: inline-block;
+    vertical-align: top;
+}
+
+#galeria img:nth-child(n+8) { 
+    display: none; 
+}
+
+#galeria img:nth-child(6) {
+    border-radius: 10px; 
+    border: 2px solid var(--cor-destaque-medio);
+    cursor: pointer;
+    position: relative;
+    content: ''; 
+}
+
+#galeria img:nth-child(6)::after {
+    content: "Carregar mais...";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--cor-fundo-secundario);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--cor-destaque-forte);
+    font-weight: bold;
+    font-size: 1.2em;
+    font-family: var(--fonte-titulo);
+}
+
+#galeria img:nth-child(4), #galeria img:nth-child(5) {
+    border-radius: 50%;
+}
+
+
+/* --------------------
+   Seção Referências (Mantida)
+   -------------------- */
+
+#referências {
+    background-color: var(--cor-fundo-principal);
+    padding-top: 0;
+    padding-bottom: 20px;
+}
+
+#referências > h1 {
+    background-color: var(--cor-destaque-forte);
+    color: var(--cor-texto-claro);
+    padding: 10px 0;
+    width: 100vw;
+    margin-bottom: 30px;
+    font-size: 1.8em;
+    margin-left: calc(-50vw + 50%);
+    margin-right: calc(-50vw + 50%);
+}
+
+#referências a {
+    display: inline-block;
+    padding: 10px 20px;
+    margin: 10px;
+    background-color: var(--cor-fundo-secundario);
+    border-radius: 5px;
+    color: var(--cor-principal-escuro);
+    font-weight: bold;
+    border: 1px solid var(--cor-destaque-forte);
+}
+
+#referências a:hover {
+    background-color: var(--cor-principal-escuro);
+    color: var(--cor-texto-claro);
+    border-color: var(--cor-principal-escuro);
+}
+
+/* --------------------
+   Rodapé (Footer) (Mantido)
+   -------------------- */
+
+footer {
+    background-color: var(--cor-principal-escuro);
+    color: var(--cor-fundo-principal);
+    text-align: center;
+    padding: 20px 0;
+    max-width: none;
+    width: 100%;
+    box-sizing: border-box;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+footer a {
+    color: var(--cor-fundo-secundario);
+    font-weight: 700;
+    margin-bottom: 10px;
+    display: inline-block;
+    padding: 0;
+}
+
+footer a:hover {
+    color: var(--cor-destaque-medio);
+}
+
+footer p {
+    margin: 5px 0 0;
+    font-size: 0.9em;
+}
